@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rencana Main Bareng Nanas 🍍💕 - Date Plan Map</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fef9c3 45%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+        .float-gentle {
+            animation: floatGentle 4s ease-in-out infinite;
+        }
+        .float-gentle-delay {
+            animation: floatGentle 5s ease-in-out infinite 1.2s;
+        }
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        .scooter-bounce {
+            animation: bounceSoft 0.45s ease-in-out infinite;
+        }
+        @keyframes heartFloat {
+            0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+            100% { opacity: 0; transform: translate(-24px, -36px) scale(1.4); }
+        }
+        .heart-puff {
+            position: absolute;
+            pointer-events: none;
+            animation: heartFloat 0.9s ease-out forwards;
+            font-size: 16px;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: 0;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        .stop-pin {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+        .stop-pin:hover {
+            transform: scale(1.12);
+        }
+        .bubble-btn {
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+            transition: all 0.15s ease;
+        }
+        .bubble-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- ===================================================== -->
+    <!-- INTRO / WELCOME SCREEN                                -->
+    <!-- ===================================================== -->
+    <div id="intro-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-pink-100 via-amber-50 to-sky-100 overflow-y-auto">
+        <!-- Decorative Floating Elements -->
+        <div class="pointer-events-none fixed inset-0 overflow-hidden">
+            <span class="absolute top-[8%] left-[8%] text-4xl sm:text-5xl opacity-70 float-gentle">☁️</span>
+            <span class="absolute top-[12%] right-[10%] text-3xl sm:text-4xl opacity-80 float-gentle-delay">🍍</span>
+            <span class="absolute bottom-[14%] left-[12%] text-3xl sm:text-4xl opacity-75 float-gentle-delay">💕</span>
+            <span class="absolute bottom-[10%] right-[8%] text-4xl sm:text-5xl opacity-70 float-gentle">☁️</span>
+            <span class="absolute top-[45%] left-[5%] text-2xl opacity-75 float-gentle">✨</span>
+            <span class="absolute top-[40%] right-[6%] text-2xl opacity-75 float-gentle-delay">🍍</span>
+        </div>
+
+        <div class="relative bg-white/95 backdrop-blur-md rounded-[2rem] border-4 border-pink-200 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center my-auto">
+            <!-- Edit Intro Button -->
+            <button id="btn-edit-intro" title="Edit pesan pembuka" class="absolute top-4 right-4 p-2 rounded-full bg-pink-50 hover:bg-pink-100 text-pink-500 transition-colors">
+                ✏️
+            </button>
+
+            <!-- Cute Scooter Badge -->
+            <div class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-tr from-pink-200 via-yellow-100 to-sky-200 border-4 border-white shadow-lg flex items-center justify-center text-5xl float-gentle">
+                🛵
+            </div>
+
+            <!-- View Mode -->
+            <div id="intro-view-mode">
+                <h2 id="intro-heading-text" class="font-display text-2xl sm:text-3xl font-bold text-pink-500 leading-tight mb-3">
+                    Halo Nanas sayang! 🍍💕
+                </h2>
+                <p id="intro-body-text" class="text-sm sm:text-base text-slate-600 font-semibold leading-relaxed mb-6">
+                    Ini rencana main kita hari ini. Makasih ya udah mau nemenin jalan, nonton, jajan, dan nemenin aku wawancara di Armenti nanti. Siap meluncur bareng naik motor?
+                </p>
+                <button id="btn-start-map" class="bubble-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-display font-bold text-lg tracking-wide cursor-pointer">
+                    Gas Jalan Bareng! 🛵💕
+                </button>
+            </div>
+
+            <!-- Edit Mode -->
+            <div id="intro-edit-mode" class="hidden text-left space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Judul Sapaan</label>
+                    <input id="input-intro-heading" type="text" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 focus:border-pink-400 outline-none text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-pink-500 mb-1">Pesan Pembuka</label>
+                    <textarea id="input-intro-body" rows="4" class="w-full px-3 py-2 rounded-xl border-2 border-pink-200 focus:border-pink-400 outline-none text-sm font-semibold resize-none"></textarea>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button id="btn-cancel-intro" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-sm">Batal</button>
+                    <button id="btn-save-intro" class="bubble-btn flex-1 py-2.5 rounded-xl bg-pink-400 hover:bg-pink-500 text-white font-bold text-sm">Simpan 💌</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN APP CONTAINER                                    -->
+    <!-- ===================================================== -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20">
+        <!-- HEADER -->
+        <header class="bg-white/90 backdrop-blur-md rounded-3xl border-4 border-pink-200 shadow-lg p-4 sm:p-5 mb-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-2">
+                    <h1 id="app-title" contenteditable="true" spellcheck="false" title="Klik untuk ubah judul" class="font-display text-2xl sm:text-3xl font-bold text-pink-500 outline-none border-b-2 border-transparent focus:border-pink-300 transition-colors cursor-text">
+                        Rencana Main Bareng Nanas 🍍💕
+                    </h1>
+                    <span class="text-pink-400 text-sm pointer-events-none">✏️</span>
+                </div>
+                <p id="progress-label" class="text-xs sm:text-sm font-bold text-slate-500 mt-1">
+                    Perjalanan ke 1 dari 7 • 0 selesai
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button id="btn-music" class="bubble-btn px-3.5 py-2 rounded-2xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-bold text-xs sm:text-sm border-2 border-violet-300 cursor-pointer">
+                    🔇 Musik
+                </button>
+                <button id="btn-open-intro" class="bubble-btn px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs sm:text-sm border-2 border-amber-300 cursor-pointer">
+                    💌 Pesan
+                </button>
+                <button id="btn-honk" class="bubble-btn px-3.5 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-xs sm:text-sm border-2 border-sky-300 cursor-pointer">
+                    📢 Tin Tin!
+                </button>
+                <button id="btn-open-photos" class="bubble-btn px-3.5 py-2 rounded-2xl bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs sm:text-sm border-2 border-pink-300 cursor-pointer">
+                    📸 Ganti Muka
+                </button>
+                <button id="btn-open-routes" class="bubble-btn px-3.5 py-2 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm border-2 border-emerald-300 cursor-pointer">
+                    🗺️ Atur Rute
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN GRID: MAP & CURRENT STOP CARD -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- INTERACTIVE MAP AREA -->
+            <div class="lg:col-span-8 bg-white/90 rounded-[2rem] border-4 border-sky-200 shadow-xl p-3 sm:p-4 relative overflow-hidden">
+                <!-- Cute Map Decorations -->
+                <div class="flex items-center justify-between px-2 mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full border border-sky-200">
+                        📍 Peta Petualangan Bandung
+                    </span>
+                    <span class="text-xs font-bold text-pink-500">Klik pin untuk meluncur!</span>
+                </div>
+
+                <!-- Map Viewport -->
+                <div id="map-container" class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-2xl overflow-hidden bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 border-2 border-sky-100">
+                    <!-- SVG Road & Scenery -->
+                    <svg id="map-svg" viewBox="0 0 1000 560" class="w-full h-full block" preserveAspectRatio="xMidYMid meet">
+                        <!-- Grass hills / Background blobs -->
+                        <ellipse cx="180" cy="480" rx="220" ry="110" fill="#bbf7d0" opacity="0.65"/>
+                        <ellipse cx="820" cy="140" rx="200" ry="100" fill="#fde68a" opacity="0.45"/>
+                        <ellipse cx="760" cy="490" rx="240" ry="115" fill="#bfdbfe" opacity="0.5"/>
+                        <ellipse cx="220" cy="110" rx="180" ry="80" fill="#fecdd3" opacity="0.45"/>
+
+                        <!-- Cute Decorative Trees & Clouds -->
+                        <text x="65" y="100" font-size="34">☁️</text>
+                        <text x="890" y="95" font-size="36">☁️</text>
+                        <text x="480" y="75" font-size="28">☀️</text>
+                        <text x="55" y="340" font-size="30">🌳</text>
+                        <text x="920" y="320" font-size="30">🌴</text>
+                        <text x="490" y="520" font-size="26">🌷</text>
+                        <text x="270" y="510" font-size="24">🌼</text>
+                        <text x="720" y="520" font-size="24">🍍</text>
+
+                        <!-- Road Shadow -->
+                        <path id="road-path-shadow" d="" fill="none" stroke="#94a3b8" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+                        <!-- Road Main -->
+                        <path id="road-path" d="" fill="none" stroke="#475569" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Road Dashed Center Line -->
+                        <path id="road-path-dash" d="" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-dasharray="14 14" stroke-linecap="round"/>
+
+                        <!-- Dynamic Pins Layer -->
+                        <g id="pins-layer"></g>
+                    </svg>
+
+                    <!-- SCOOTER WITH COUPLE CARICATURE (HTML Overlay synced to SVG coords) -->
+                    <div id="scooter-wrap" class="absolute z-20 pointer-events-none" style="left: 10%; top: 70%; transform: translate(-50%, -75%);">
+                        <div id="scooter-flip" class="relative w-[92px] h-[78px] scooter-bounce">
+                            <!-- Avatar 2: Nanas (Back seat) -->
+                            <div class="absolute top-[4px] left-[16px] z-10 w-10 h-10">
+                                <div class="w-full h-full rounded-full border-[3px] border-pink-400 bg-pink-100 overflow-hidden shadow-md flex items-center justify-center">
+                                    <img id="img-partner" src="WhatsApp Image 2026-12-18 at 10.28.18.jpeg" class="w-full h-full object-cover" alt="Nanas" onerror="this.classList.add('hidden'); document.getElementById('fallback-partner').classList.remove('hidden');">
+                                    <span id="fallback-partner" class="hidden text-xl select-none">👧</span>
+                                </div>
+                                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[9px] font-bold bg-pink-500 text-white px-1.5 rounded-full leading-tight">Nanas</span>
+                            </div>
+
+                            <!-- Avatar 1: Nanda (Front seat) -->
+                            <div class="absolute top-[1px] left-[43px] z-20 w-10 h-10">
+                                <div class="w-full h-full rounded-full border-[3px] border-sky-400 bg-sky-100 overflow-hidden shadow-md flex items-center justify-center">
+                                    <img id="img-me" src="sak.jpeg" class="w-full h-full object-cover" alt="Nanda" onerror="this.classList.add('hidden'); document.getElementById('fallback-me').classList.remove('hidden');">
+                                    <span id="fallback-me" class="hidden text-xl select-none">👦</span>
+                                </div>
+                                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 text-[9px] font-bold bg-sky-500 text-white px-1.5 rounded-full leading-tight">Nanda</span>
+                            </div>
+
+                            <!-- Cute Inline SVG Scooter -->
+                            <svg viewBox="0 0 110 60" class="absolute bottom-0 left-0 w-full h-[46px] drop-shadow-md">
+                                <!-- Exhaust pipe -->
+                                <rect x="6" y="40" width="16" height="5" rx="2.5" fill="#94a3b8"/>
+                                <!-- Back Wheel -->
+                                <circle cx="24" cy="46" r="11" fill="#1e293b"/>
+                                <circle cx="24" cy="46" r="5" fill="#e2e8f0"/>
+                                <!-- Front Wheel -->
+                                <circle cx="84" cy="46" r="11" fill="#1e293b"/>
+                                <circle cx="84" cy="46" r="5" fill="#e2e8f0"/>
+                                <!-- Scooter Body -->
+                                <path d="M18 38 C16 26, 30 22, 46 24 L56 38 L78 38 C82 28, 79 18, 72 15 L80 12 L88 26 L92 42 L18 42 Z" fill="#fb7185" stroke="#be123c" stroke-width="2" stroke-linejoin="round"/>
+                                <!-- Seat -->
+                                <path d="M25 23 C25 18, 50 18, 52 24 Z" fill="#7c2d12"/>
+                                <!-- Handlebar -->
+                                <line x1="72" y1="15" x2="66" y2="8" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Headlight -->
+                                <ellipse cx="86" cy="21" rx="3.5" ry="5" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+                                <!-- Cute heart sticker -->
+                                <text x="41" y="37" font-size="10">💛</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons below Map -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-4">
+                    <button id="btn-prev" class="bubble-btn flex-1 sm:flex-none px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display font-bold text-sm cursor-pointer disabled:opacity-40">
+                        ⬅️ Sebelumnya
+                    </button>
+                    <button id="btn-next" class="bubble-btn flex-1 sm:flex-none px-6 py-2.5 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-display font-bold text-sm sm:text-base cursor-pointer">
+                        Lanjut Jalan! 🛵
+                    </button>
+                </div>
+            </div>
+
+            <!-- CURRENT STOP DETAIL & TIMELINE -->
+            <div class="lg:col-span-4 space-y-4">
+                <!-- Active Stop Card -->
+                <div class="bg-white/95 rounded-[2rem] border-4 border-pink-200 shadow-xl p-5">
+                    <div class="flex items-start justify-between gap-2 mb-3">
+                        <span id="card-time" class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 font-display font-bold text-xs">
+                            🕐 13:00
+                        </span>
+                        <button id="btn-toggle-done" class="px-3 py-1 rounded-full text-xs font-bold border-2 transition-colors cursor-pointer bg-slate-50 border-slate-200 text-slate-600 hover:bg-emerald-50">
+                            ⬜ Tandai Selesai
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3 mb-2">
+                        <div id="card-emoji" class="w-12 h-12 rounded-2xl bg-pink-50 border-2 border-pink-200 flex items-center justify-center text-3xl shrink-0">
+                            🍜
+                        </div>
+                        <h3 id="card-title" class="font-display text-xl font-bold text-slate-800 leading-tight">
+                            Cari Bakmi
+                        </h3>
+                    </div>
+
+                    <p id="card-note" class="text-sm font-semibold text-slate-600 leading-relaxed bg-pink-50/60 rounded-2xl p-3 border border-pink-100">
+                        Mulai perjalanan hari ini dengan berburu bakmi enak bareng Nanas!
+                    </p>
+                </div>
+
+                <!-- Full Schedule List -->
+                <div class="bg-white/90 rounded-[2rem] border-4 border-amber-200 shadow-lg p-4">
+                    <h4 class="font-display font-bold text-amber-700 text-sm mb-3 flex items-center gap-2">
+                        📋 Daftar Jadwal Hari Ini
+                    </h4>
+                    <div id="timeline-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODAL: GANTI MUKA (PHOTOS)                            -->
+    <!-- ===================================================== -->
+    <div id="modal-photos" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] border-4 border-pink-300 shadow-2xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-pink-500">📸 Ganti Muka Karikatur</h3>
+                <button data-close-modal="modal-photos" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Me (Nanda) -->
+                <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 text-center">
+                    <p class="font-display font-bold text-sky-600 text-sm mb-2">🧢 Foto Nanda (Depan)</p>
+                    <div class="w-24 h-24 mx-auto rounded-full border-4 border-sky-400 bg-white overflow-hidden relative shadow-sm flex items-center justify-center mb-3">
+                        <img id="preview-me" src="sak.jpeg" class="w-full h-full object-cover" alt="Preview Nanda" onerror="this.classList.add('hidden'); document.getElementById('preview-fallback-me').classList.remove('hidden');">
+                        <span id="preview-fallback-me" class="hidden text-4xl">👦</span>
+                    </div>
+                    <label class="block w-full py-2 rounded-xl bg-sky-400 hover:bg-sky-500 text-white font-bold text-xs cursor-pointer mb-2">
+                        Pilih Foto Nanda
+                        <input id="input-photo-me" type="file" accept="image/*" class="hidden">
+                    </label>
+                    <div class="space-y-1 text-left">
+                        <label class="text-[11px] font-bold text-slate-500">Zoom</label>
+                        <input id="zoom-me" type="range" min="1" max="2.5" step="0.05" value="1" class="w-full accent-sky-500">
+                    </div>
+                </div>
+
+                <!-- Partner (Nanas) -->
+                <div class="bg-pink-50 rounded-2xl p-4 border-2 border-pink-200 text-center">
+                    <p class="font-display font-bold text-pink-600 text-sm mb-2">🎀 Foto Nanas (Belakang)</p>
+                    <div class="w-24 h-24 mx-auto rounded-full border-4 border-pink-400 bg-white overflow-hidden relative shadow-sm flex items-center justify-center mb-3">
+                        <img id="preview-partner" src="WhatsApp Image 2026-12-18 at 10.28.18.jpeg" class="w-full h-full object-cover" alt="Preview Nanas" onerror="this.classList.add('hidden'); document.getElementById('preview-fallback-partner').classList.remove('hidden');">
+                        <span id="preview-fallback-partner" class="hidden text-4xl">👧</span>
+                    </div>
+                    <label class="block w-full py-2 rounded-xl bg-pink-400 hover:bg-pink-500 text-white font-bold text-xs cursor-pointer mb-2">
+                        Pilih Foto Nanas
+                        <input id="input-photo-partner" type="file" accept="image/*" class="hidden">
+                    </label>
+                    <div class="space-y-1 text-left">
+                        <label class="text-[11px] font-bold text-slate-500">Zoom</label>
+                        <input id="zoom-partner" type="range" min="1" max="2.5" step="0.05" value="1" class="w-full accent-pink-500">
+                    </div>
+                </div>
+            </div>
+
+            <button data-close-modal="modal-photos" class="bubble-btn w-full mt-5 py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 text-white font-display font-bold text-sm">
+                Selesai & Pasang di Motor! 🛵
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MODAL: ATUR RUTE                                      -->
+    <!-- ===================================================== -->
+    <div id="modal-routes" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] border-4 border-emerald-300 shadow-2xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold text-emerald-600">🗺️ Atur Rute Perjalanan</h3>
+                <button data-close-modal="modal-routes" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+            </div>
+
+            <!-- Add New Stop Form -->
+            <form id="form-add-stop" class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200 mb-4 space-y-2.5">
+                <p class="font-display font-bold text-emerald-700 text-sm">➕ Tambah Destinasi Baru</p>
+                <div class="grid grid-cols-4 gap-2">
+                    <input id="new-emoji" type="text" placeholder="📍" value="🍦" class="col-span-1 px-3 py-2 rounded-xl border-2 border-emerald-200 text-center font-bold outline-none focus:border-emerald-400">
+                    <input id="new-time" type="text" placeholder="21:00" value="21:00" class="col-span-1 px-3 py-2 rounded-xl border-2 border-emerald-200 text-center font-bold text-sm outline-none focus:border-emerald-400">
+                    <input id="new-title" type="text" placeholder="Nama tempat..." required class="col-span-2 px-3 py-2 rounded-xl border-2 border-emerald-200 text-sm font-semibold outline-none focus:border-emerald-400">
+                </div>
+                <input id="new-note" type="text" placeholder="Catatan seru (opsional)..." class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 text-sm font-semibold outline-none focus:border-emerald-400">
+                <button type="submit" class="bubble-btn w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">
+                    Tambahkan ke Peta
+                </button>
+            </form>
+
+            <!-- Existing Stops List -->
+            <div id="routes-editor-list" class="space-y-2 mb-4"></div>
+
+            <div class="flex gap-2">
+                <button id="btn-reset-default" class="flex-1 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs">
+                    🔄 Reset Jadwal Bandung
+                </button>
+                <button data-close-modal="modal-routes" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-opacity duration-300">
+        <div id="toast-content" class="bg-slate-800/95 text-white px-5 py-2.5 rounded-full shadow-xl font-bold text-sm flex items-center gap-2">
+            <span id="toast-emoji">✨</span>
+            <span id="toast-text">Tersimpan!</span>
+        </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT LOGIC                                      -->
+    <!-- ===================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'date_plan_map_nanas_v2';
+
+            const DEFAULT_STOPS = [
+                { id: 1, emoji: '🍜', title: 'Cari Bakmi', time: '13:00', note: 'Mulai perjalanan hari ini dengan berburu bakmi enak bareng Nanas!', done: false },
+                { id: 2, emoji: '🛵', title: 'OTW Bioskop', time: '14:30', note: 'Perut udah kenyang, saatnya meluncur santai menuju Ciwalk.', done: false },
+                { id: 3, emoji: '🎬', title: 'Ciwalk: Avengers Doomsday', time: '15:00', note: 'Nonton film bareng di Ciwalk! Siapin popcorn dan duduk manis.', done: false },
+                { id: 4, emoji: '🌆', title: 'OTW Cari Cizz Cake', time: '18:00', note: 'Habis nonton, gas keluar cari cemilan manis buat kita.', done: false },
+                { id: 5, emoji: '🍰', title: 'Cizz Cheesecake', time: '18:30', note: 'Sampai di Cizz untuk beli cheesecake favorit!', done: false },
+                { id: 6, emoji: '💼', title: 'Armenti (Wawancara)', time: '19:00', note: 'Aku ada jadwal wawancara di Armenti, dan Nanas sayang yang nemenin aku! ✨', done: false },
+                { id: 7, emoji: '🍔', title: 'McD bareng Agung / Makan Malam', time: '20:00', note: 'Ketemu Agung di McD, atau kalau nggak jadi kita cari makan malam berdua.', done: false }
+            ];
+
+            const PIN_COLORS = ['#fb7185', '#f59e0b', '#38bdf8', '#a78bfa', '#34d399', '#f472b6', '#fb923c'];
+
+            // Default App State
+            let state = {
+                title: 'Rencana Main Bareng Nanas 🍍💕',
+                intro: {
+                    heading: 'Halo Nanas sayang! 🍍💕',
+                    body: 'Ini rencana main kita hari ini. Makasih ya udah mau nemenin jalan, nonton, jajan, dan nemenin aku wawancara di Armenti nanti. Siap meluncur bareng naik motor?'
+                },
+                stops: DEFAULT_STOPS.map(s => ({ ...s })),
+                currentIndex: 0,
+                photos: {
+                    me: { data: 'sak.jpeg', zoom: 1.5, rotate: 0, pos: '50% 42%' },
+                    partner: { data: 'WhatsApp Image 2026-12-18 at 10.28.18.jpeg', zoom: 1.35, rotate: -90, pos: '55% 48%' }
+                }
+            };
+
+            let stopCoords = [];
+            let animFrameId = null;
+
+            // Load from localStorage safely
+            function loadState() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (parsed && Array.isArray(parsed.stops) && parsed.stops.length > 0) {
+                            state.title = parsed.title || state.title;
+                            state.intro = parsed.intro || state.intro;
+                            state.stops = parsed.stops;
+                            state.currentIndex = Math.min(parsed.currentIndex || 0, state.stops.length - 1);
+                            state.photos = parsed.photos || state.photos;
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Gagal memuat state:', err);
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    console.warn('Gagal menyimpan state:', err);
+                }
+            }
+
+            // Toast Notification
+            let toastTimer = null;
+            function showToast(text, emoji = '✨') {
+                const toast = document.getElementById('toast');
+                document.getElementById('toast-text').textContent = text;
+                document.getElementById('toast-emoji').textContent = emoji;
+                toast.classList.remove('opacity-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 2400);
+            }
+
+            // Cute Horn Sound via Web Audio API
+            function playHornSound() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    [0, 0.16].forEach(offset => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(520, ctx.currentTime + offset);
+                        osc.frequency.exponentialRampToValueAtTime(620, ctx.currentTime + offset + 0.08);
+                        gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.12);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + offset);
+                        osc.stop(ctx.currentTime + offset + 0.13);
+                    });
+                } catch (err) {
+                    console.warn('Audio tidak tersedia:', err);
+                }
+            }
+
+            // Cute Background Music (Music Box / Lo-Fi Melody via Web Audio API)
+            let bgmCtx = null;
+            let bgmTimer = null;
+            let isMusicPlaying = false;
+            let melodyStep = 0;
+
+            // Nada ceria & manis (C major pentatonic)
+            const MELODY_NOTES = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 783.99, 880.00, 783.99,
+                659.25, 587.33, 523.25, 659.25,
+                587.33, 440.00, 523.25, 0
+            ];
+
+            function playBgmNote() {
+                if (!bgmCtx || !isMusicPlaying) return;
+                const freq = MELODY_NOTES[melodyStep % MELODY_NOTES.length];
+                melodyStep++;
+                if (freq > 0) {
+                    const now = bgmCtx.currentTime;
+                    const osc = bgmCtx.createOscillator();
+                    const gain = bgmCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.06, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.connect(gain);
+                    gain.connect(bgmCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.58);
+                }
+            }
+
+            function startMusic() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    if (!bgmCtx) bgmCtx = new AudioCtx();
+                    if (bgmCtx.state === 'suspended') bgmCtx.resume();
+                    if (isMusicPlaying) return;
+                    isMusicPlaying = true;
+                    playBgmNote();
+                    bgmTimer = setInterval(playBgmNote, 480);
+                    updateMusicButton();
+                } catch (err) {
+                    console.warn('Musik tidak tersedia:', err);
+                }
+            }
+
+            function stopMusic() {
+                isMusicPlaying = false;
+                if (bgmTimer) {
+                    clearInterval(bgmTimer);
+                    bgmTimer = null;
+                }
+                updateMusicButton();
+            }
+
+            function toggleMusic() {
+                if (isMusicPlaying) {
+                    stopMusic();
+                    showToast('Musik dimatikan', '🔇');
+                } else {
+                    startMusic();
+                    showToast('Musik manis diputar! 🎶', '🎵');
+                }
+            }
+
+            function updateMusicButton() {
+                const btn = document.getElementById('btn-music');
+                if (!btn) return;
+                btn.textContent = isMusicPlaying ? '🎵 Musik' : '🔇 Musik';
+            }
+
+            // Confetti Burst
+            function launchConfetti(count = 26) {
+                const emojis = ['💕', '🍍', '✨', '🎉', '💛', '🌸'];
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'confetti-piece';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (16 + Math.random() * 16) + 'px';
+                    el.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3200);
+                }
+            }
+
+            // Heart Puff behind Scooter
+            function spawnHeartPuff() {
+                const wrap = document.getElementById('scooter-wrap');
+                if (!wrap) return;
+                const puff = document.createElement('span');
+                puff.className = 'heart-puff';
+                puff.textContent = Math.random() > 0.4 ? '💕' : '💨';
+                puff.style.left = '8px';
+                puff.style.bottom = '14px';
+                wrap.appendChild(puff);
+                setTimeout(() => puff.remove(), 950);
+            }
+
+            // Compute serpentine coordinates inside SVG 1000x560
+            function computeStopCoords(count) {
+                const coords = [];
+                if (count === 1) return [{ x: 500, y: 280 }];
+                const preset7 = [
+                    { x: 115, y: 420 },
+                    { x: 255, y: 205 },
+                    { x: 430, y: 390 },
+                    { x: 560, y: 155 },
+                    { x: 705, y: 355 },
+                    { x: 830, y: 175 },
+                    { x: 895, y: 410 }
+                ];
+                if (count === 7) return preset7;
+
+                for (let i = 0; i < count; i++) {
+                    const t = i / (count - 1);
+                    const x = 100 + t * 800;
+                    const y = (i % 2 === 0) ? 390 : 185;
+                    coords.push({ x, y });
+                }
+                return coords;
+            }
+
+            // Build smooth SVG path string
+            function buildRoadPath(coords) {
+                if (coords.length === 0) return '';
+                let d = `M ${coords[0].x} ${coords[0].y}`;
+                for (let i = 1; i < coords.length; i++) {
+                    const prev = coords[i - 1];
+                    const curr = coords[i];
+                    const midX = (prev.x + curr.x) / 2;
+                    d += ` C ${midX} ${prev.y}, ${midX} ${curr.y}, ${curr.x} ${curr.y}`;
+                }
+                return d;
+            }
+
+            // Position scooter at SVG coordinate (x, y)
+            function setScooterPosition(x, y, flipX = false) {
+                const wrap = document.getElementById('scooter-wrap');
+                const flip = document.getElementById('scooter-flip');
+                wrap.style.left = `${(x / 1000) * 100}%`;
+                wrap.style.top = `${(y / 560) * 100}%`;
+                flip.style.transform = flipX ? 'scaleX(-1)' : 'scaleX(1)';
+            }
+
+            // Animate scooter between two stop indices
+            function moveScooterTo(targetIndex) {
+                if (animFrameId) cancelAnimationFrame(animFrameId);
+                const startCoord = stopCoords[state.currentIndex] || stopCoords[0];
+                const endCoord = stopCoords[targetIndex];
+                if (!endCoord) return;
+
+                const flipX = endCoord.x < startCoord.x;
+                const duration = 650;
+                const startTime = performance.now();
+                let lastPuff = 0;
+
+                function step(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // Ease in-out quad
+                    const ease = progress < 0.5
+                        ? 2 * progress * progress
+                        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                    const x = startCoord.x + (endCoord.x - startCoord.x) * ease;
+                    const y = startCoord.y + (endCoord.y - startCoord.y) * ease - Math.sin(progress * Math.PI) * 28;
+                    setScooterPosition(x, y, flipX);
+
+                    if (now - lastPuff > 130) {
+                        spawnHeartPuff();
+                        lastPuff = now;
+                    }
+
+                    if (progress < 1) {
+                        animFrameId = requestAnimationFrame(step);
+                    } else {
+                        state.currentIndex = targetIndex;
+                        saveState();
+                        renderUI();
+                        if (targetIndex === state.stops.length - 1) {
+                            launchConfetti(28);
+                            showToast('Yey! Semua jadwal selesai dicek 🎉', '💕');
+                        }
+                    }
+                }
+
+                animFrameId = requestAnimationFrame(step);
+            }
+
+            // Render SVG map, pins, card, and timeline
+            function renderMap() {
+                stopCoords = computeStopCoords(state.stops.length);
+                const d = buildRoadPath(stopCoords);
+                document.getElementById('road-path').setAttribute('d', d);
+                document.getElementById('road-path-shadow').setAttribute('d', d);
+                document.getElementById('road-path-dash').setAttribute('d', d);
+
+                const pinsLayer = document.getElementById('pins-layer');
+                pinsLayer.innerHTML = '';
+
+                state.stops.forEach((stop, idx) => {
+                    const { x, y } = stopCoords[idx];
+                    const color = stop.done ? '#10b981' : PIN_COLORS[idx % PIN_COLORS.length];
+                    const isActive = idx === state.currentIndex;
+
+                    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                    g.setAttribute('class', 'stop-pin');
+                    g.style.transformOrigin = `${x}px ${y}px`;
+                    g.addEventListener('click', () => moveScooterTo(idx));
+
+                    // Active pulse ring
+                    if (isActive) {
+                        const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                        ring.setAttribute('cx', x);
+                        ring.setAttribute('cy', y);
+                        ring.setAttribute('r', '28');
+                        ring.setAttribute('fill', color);
+                        ring.setAttribute('opacity', '0.28');
+                        g.appendChild(ring);
+                    }
+
+                    // Pin circle
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', x);
+                    circle.setAttribute('cy', y);
+                    circle.setAttribute('r', isActive ? '21' : '18');
+                    circle.setAttribute('fill', color);
+                    circle.setAttribute('stroke', '#ffffff');
+                    circle.setAttribute('stroke-width', '4');
+                    g.appendChild(circle);
+
+                    // Number / Checkmark
+                    const num = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    num.setAttribute('x', x);
+                    num.setAttribute('y', y + 5);
+                    num.setAttribute('text-anchor', 'middle');
+                    num.setAttribute('fill', '#ffffff');
+                    num.setAttribute('font-size', '14');
+                    num.setAttribute('font-weight', '700');
+                    num.textContent = stop.done ? '✓' : (idx + 1);
+                    g.appendChild(num);
+
+                    // Time & short label below pin
+                    const labelY = y > 350 ? y - 30 : y + 36;
+                    const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    label.setAttribute('x', x);
+                    label.setAttribute('y', labelY);
+                    label.setAttribute('text-anchor', 'middle');
+                    label.setAttribute('fill', '#1e293b');
+                    label.setAttribute('font-size', '13');
+                    label.setAttribute('font-weight', '700');
+                    label.setAttribute('paint-order', 'stroke');
+                    label.setAttribute('stroke', '#ffffff');
+                    label.setAttribute('stroke-width', '4');
+                    label.textContent = `${stop.time}`;
+                    g.appendChild(label);
+
+                    pinsLayer.appendChild(g);
+                });
+
+                const curr = stopCoords[state.currentIndex];
+                if (curr) setScooterPosition(curr.x, curr.y, false);
+            }
+
+            function renderUI() {
+                document.getElementById('app-title').textContent = state.title;
+                document.getElementById('intro-heading-text').textContent = state.intro.heading;
+                document.getElementById('intro-body-text').textContent = state.intro.body;
+
+                const doneCount = state.stops.filter(s => s.done).length;
+                document.getElementById('progress-label').textContent =
+                    `Perjalanan ke ${state.currentIndex + 1} dari ${state.stops.length} • ${doneCount} selesai`;
+
+                const stop = state.stops[state.currentIndex];
+                if (stop) {
+                    document.getElementById('card-time').textContent = `🕐 ${stop.time}`;
+                    document.getElementById('card-emoji').textContent = stop.emoji;
+                    document.getElementById('card-title').textContent = stop.title;
+                    document.getElementById('card-note').textContent = stop.note || 'Waktunya seru-seruan bareng Nanas!';
+
+                    const btnDone = document.getElementById('btn-toggle-done');
+                    if (stop.done) {
+                        btnDone.textContent = '✅ Selesai';
+                        btnDone.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 transition-colors cursor-pointer bg-emerald-100 border-emerald-400 text-emerald-800';
+                    } else {
+                        btnDone.textContent = '⬜ Tandai Selesai';
+                        btnDone.className = 'px-3 py-1 rounded-full text-xs font-bold border-2 transition-colors cursor-pointer bg-slate-50 border-slate-200 text-slate-600 hover:bg-emerald-50';
+                    }
+                }
+
+                document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+                document.getElementById('btn-next').textContent =
+                    state.currentIndex >= state.stops.length - 1 ? 'Ulang dari Awal 🔄' : 'Lanjut Jalan! 🛵';
+
+                // Timeline list
+                const timeline = document.getElementById('timeline-list');
+                timeline.innerHTML = '';
+                state.stops.forEach((s, idx) => {
+                    const active = idx === state.currentIndex;
+                    const item = document.createElement('button');
+                    item.className = `w-full text-left p-2.5 rounded-2xl border-2 flex items-center gap-2.5 transition-all cursor-pointer ${
+                        active
+                            ? 'bg-pink-50 border-pink-400 shadow-sm'
+                            : 'bg-slate-50 border-transparent hover:border-amber-200'
+                    }`;
+                    item.innerHTML = `
+                        <span class="text-xl shrink-0">${s.emoji}</span>
+                        <div class="min-w-0 flex-1">
+                            <p class="font-bold text-xs text-slate-800 truncate">${s.title}</p>
+                            <p class="text-[11px] font-semibold text-slate-500">${s.time}</p>
+                        </div>
+                        <span class="text-sm shrink-0">${s.done ? '✅' : (active ? '🛵' : '')}</span>
+                    `;
+                    item.addEventListener('click', () => moveScooterTo(idx));
+                    timeline.appendChild(item);
+                });
+
+                renderMap();
+                renderRoutesEditor();
+                applyPhotos();
+            }
+
+            function renderRoutesEditor() {
+                const list = document.getElementById('routes-editor-list');
+                list.innerHTML = '';
+                state.stops.forEach((s, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200';
+                    row.innerHTML = `
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-lg">${s.emoji}</span>
+                            <div class="min-w-0">
+                                <p class="font-bold text-xs text-slate-800 truncate">${s.time} — ${s.title}</p>
+                            </div>
+                        </div>
+                        <button class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-600 text-xs font-bold cursor-pointer" ${state.stops.length <= 1 ? 'disabled style="opacity:0.4"' : ''}>
+                            Hapus
+                        </button>
+                    `;
+                    row.querySelector('button').addEventListener('click', () => {
+                        if (state.stops.length <= 1) return;
+                        state.stops.splice(idx, 1);
+                        if (state.currentIndex >= state.stops.length) {
+                            state.currentIndex = state.stops.length - 1;
+                        }
+                        saveState();
+                        renderUI();
+                        showToast('Destinasi dihapus', '🗑️');
+                    });
+                    list.appendChild(row);
+                });
+            }
+
+            function applyPhotos() {
+                ['me', 'partner'].forEach(key => {
+                    const info = state.photos[key];
+                    const img = document.getElementById(`img-${key}`);
+                    const fb = document.getElementById(`fallback-${key}`);
+                    const pImg = document.getElementById(`preview-${key}`);
+                    const pFb = document.getElementById(`preview-fallback-${key}`);
+                    const zoomEl = document.getElementById(`zoom-${key}`);
+
+                    if (zoomEl) zoomEl.value = info.zoom || 1;
+                    if (info.data) {
+                        const rotateDeg = info.rotate || 0;
+                        const transformVal = `scale(${info.zoom || 1}) rotate(${rotateDeg}deg)`;
+                        const objPos = info.pos || '50% 50%';
+
+                        img.src = info.data;
+                        img.style.transform = transformVal;
+                        img.style.objectPosition = objPos;
+                        img.classList.remove('hidden');
+                        fb.classList.add('hidden');
+
+                        pImg.src = info.data;
+                        pImg.style.transform = transformVal;
+                        pImg.style.objectPosition = objPos;
+                        pImg.classList.remove('hidden');
+                        pFb.classList.add('hidden');
+                    } else {
+                        img.classList.add('hidden');
+                        fb.classList.remove('hidden');
+                        pImg.classList.add('hidden');
+                        pFb.classList.remove('hidden');
+                    }
+                });
+            }
+
+            // Event Bindings
+            document.getElementById('btn-music').addEventListener('click', toggleMusic);
+
+            document.getElementById('btn-start-map').addEventListener('click', () => {
+                document.getElementById('intro-screen').classList.add('hidden');
+                playHornSound();
+                startMusic();
+                launchConfetti(24);
+                showToast('Selamat jalan-jalan bareng Nanas! 🍍💕', '🛵');
+            });
+
+            document.getElementById('btn-open-intro').addEventListener('click', () => {
+                document.getElementById('intro-screen').classList.remove('hidden');
+            });
+
+            document.getElementById('btn-edit-intro').addEventListener('click', () => {
+                document.getElementById('input-intro-heading').value = state.intro.heading;
+                document.getElementById('input-intro-body').value = state.intro.body;
+                document.getElementById('intro-view-mode').classList.add('hidden');
+                document.getElementById('intro-edit-mode').classList.remove('hidden');
+            });
+
+            document.getElementById('btn-cancel-intro').addEventListener('click', () => {
+                document.getElementById('intro-edit-mode').classList.add('hidden');
+                document.getElementById('intro-view-mode').classList.remove('hidden');
+            });
+
+            document.getElementById('btn-save-intro').addEventListener('click', () => {
+                state.intro.heading = document.getElementById('input-intro-heading').value.trim() || 'Halo Nanas sayang! 🍍💕';
+                state.intro.body = document.getElementById('input-intro-body').value.trim() || '';
+                saveState();
+                renderUI();
+                document.getElementById('intro-edit-mode').classList.add('hidden');
+                document.getElementById('intro-view-mode').classList.remove('hidden');
+                showToast('Pesan pembuka disimpan! 💌', '✨');
+            });
+
+            document.getElementById('app-title').addEventListener('blur', (e) => {
+                const text = e.target.textContent.trim();
+                if (text) {
+                    state.title = text;
+                    saveState();
+                }
+            });
+
+            document.getElementById('btn-honk').addEventListener('click', () => {
+                playHornSound();
+                spawnHeartPuff();
+                showToast('Tin Tin! Minggir, pasangan gemes mau lewat!', '🛵');
+            });
+
+            document.getElementById('btn-prev').addEventListener('click', () => {
+                if (state.currentIndex > 0) moveScooterTo(state.currentIndex - 1);
+            });
+
+            document.getElementById('btn-next').addEventListener('click', () => {
+                if (state.currentIndex < state.stops.length - 1) {
+                    moveScooterTo(state.currentIndex + 1);
+                } else {
+                    moveScooterTo(0);
+                }
+            });
+
+            document.getElementById('btn-toggle-done').addEventListener('click', () => {
+                const stop = state.stops[state.currentIndex];
+                if (!stop) return;
+                stop.done = !stop.done;
+                saveState();
+                renderUI();
+                if (stop.done) {
+                    launchConfetti(16);
+                    showToast(`Yay! "${stop.title}" selesai!`, '✅');
+                }
+            });
+
+            // Modals open/close
+            document.getElementById('btn-open-photos').addEventListener('click', () => {
+                document.getElementById('modal-photos').classList.remove('hidden');
+            });
+            document.getElementById('btn-open-routes').addEventListener('click', () => {
+                document.getElementById('modal-routes').classList.remove('hidden');
+            });
+            document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById(btn.dataset.closeModal).classList.add('hidden');
+                });
+            });
+
+            // Photo Upload & Zoom
+            ['me', 'partner'].forEach(key => {
+                document.getElementById(`input-photo-${key}`).addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        state.photos[key].data = ev.target.result;
+                        state.photos[key].rotate = 0;
+                        state.photos[key].pos = '50% 50%';
+                        saveState();
+                        applyPhotos();
+                        showToast('Foto berhasil dipasang! 📸', '💕');
+                    };
+                    reader.readAsDataURL(file);
+                });
+
+                document.getElementById(`zoom-${key}`).addEventListener('input', (e) => {
+                    state.photos[key].zoom = parseFloat(e.target.value);
+                    saveState();
+                    applyPhotos();
+                });
+            });
+
+            // Add Stop Form
+            document.getElementById('form-add-stop').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emoji = document.getElementById('new-emoji').value.trim() || '📍';
+                const time = document.getElementById('new-time').value.trim() || '21:00';
+                const title = document.getElementById('new-title').value.trim();
+                const note = document.getElementById('new-note').value.trim();
+                if (!title) return;
+
+                state.stops.push({ id: Date.now(), emoji, time, title, note, done: false });
+                saveState();
+                renderUI();
+                e.target.reset();
+                document.getElementById('new-emoji').value = '🍦';
+                document.getElementById('new-time').value = '21:00';
+                showToast('Destinasi baru ditambahkan! 🗺️', '✨');
+            });
+
+            document.getElementById('btn-reset-default').addEventListener('click', () => {
+                state.stops = DEFAULT_STOPS.map(s => ({ ...s }));
+                state.currentIndex = 0;
+                saveState();
+                renderUI();
+                showToast('Jadwal Bandung di-reset! 🔄', '✨');
+            });
+
+            // Initialize
+            loadState();
+            renderUI();
+        })();
+    </script>
+</body>
+</html>
